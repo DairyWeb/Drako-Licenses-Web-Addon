@@ -1,0 +1,25 @@
+{
+  "name": "discord-login",
+  "version": "1.0.2",
+  "description": "A website to manage licenses",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "FcZavian",
+  "contributors": [
+    "FcZavian"
+  ],
+  "dependencies": {
+    "apt": "^0.0.2",
+    "axios": "^1.7.9",
+    "ejs": "^3.1.7",
+    "express": "^4.18.2",
+    "express-session": "^1.17.2",
+    "install": "^0.13.0",
+    "js-yaml": "^4.1.0",
+    "mongoose": "^8.9.5",
+    "passport": "^0.6.0",
+    "passport-discord": "^0.1.3"
+  }
+}

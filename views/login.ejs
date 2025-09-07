@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="<%= logoUrl %>">
+  <title>Login - <%= webName %></title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Animated background elements */
+    .bg-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .shape-1 {
+      width: 80px;
+      height: 80px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    
+    .shape-2 {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      right: 15%;
+      animation-delay: -2s;
+    }
+    
+    .shape-3 {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: -4s;
+    }
+    
+    .shape-4 {
+      width: 100px;
+      height: 100px;
+      top: 15%;
+      right: 25%;
+      animation-delay: -1s;
+    }
+    
+    .shape-5 {
+      width: 90px;
+      height: 90px;
+      bottom: 15%;
+      right: 10%;
+      animation-delay: -3s;
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+      }
+    }
+    
+    /* Particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+    }
+    
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+      }
+    }
+    
+    /* Main login container */
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3rem;
+      width: 420px;
+      max-width: 90vw;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      z-index: 1;
+      position: relative;
+      text-align: center;
+    }
+    
+    @keyframes slideUp {
+      0% {
+        transform: translateY(50px) scale(0.95);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .logo-section {
+      margin-bottom: 2rem;
+    }
+    
+    .logo-section img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid #667eea;
+      margin-bottom: 1rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    
+    .welcome-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    
+    .welcome-subtitle {
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .features-list {
+      text-align: left;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(102, 126, 234, 0.05);
+      border-radius: 15px;
+      border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+    
+    .features-list h3 {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    
+    .feature-item i {
+      color: #667eea;
+      margin-right: 0.75rem;
+      width: 16px;
+    }
+    
+    .login-button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    
+    .login-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .login-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+    
+    .login-button:hover::before {
+      opacity: 1;
+    }
+    
+    .login-button:active {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .login-button i {
+      font-size: 1.3rem;
+    }
+    
+    .security-note {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid rgba(34, 197, 94, 0.1);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .security-note i {
+      color: #22c55e;
+    }
+    
+    .footer {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      z-index: 1;
+    }
+    
+    /* Loading animation */
+    .loading {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .login-container {
+        padding: 2rem;
+        margin: 1rem;
+      }
+      
+      .welcome-title {
+        font-size: 1.8rem;
+      }
+      
+      .floating-shape {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="floating-shape shape-4"></div>
+    <div class="floating-shape shape-5"></div>
+  </div>
+  
+  <div class="particles" id="particles"></div>
+  
+  <div class="login-container">
+    <div class="logo-section">
+      <img src="<%= logoUrl %>" alt="Logo">
+      <h1 class="welcome-title"><%= webName %></h1>
+      <p class="welcome-subtitle">Secure license management made simple</p>
+    </div>
+    
+    <div class="features-list">
+      <h3>What you get:</h3>
+      <div class="feature-item">
+        <i class="fas fa-key"></i>
+        <span>Manage your licenses</span>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Track usage statistics</span>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-shield-alt"></i>
+        <span>Secure authentication</span>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-sync-alt"></i>
+        <span>Reset licenses instantly</span>
+      </div>
+    </div>
+    
+    <a href="/auth/discord" class="login-button">
+      <i class="fab fa-discord"></i>
+      Continue with Discord
+    </a>
+    
+    <div class="security-note">
+      <i class="fas fa-lock"></i>
+      <span>Your data is encrypted and secure. We only access your Discord username and avatar.</span>
+    </div>
+  </div>
+  
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Connecting to Discord...</p>
+  </div>
+  
+  <div class="footer">
+    <p>&copy; 2025 Insightful Development. All rights reserved.</p>
+  </div>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = Math.min(window.innerWidth / 15, 50);
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // Random properties
+        const size = Math.random() * 4 + 2;
+        const duration = Math.random() * 10 + 8;
+        const delay = Math.random() * 5;
+        
+        // Apply styles
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Show loading animation when login button is clicked
+    document.querySelector('.login-button').addEventListener('click', function() {
+      document.getElementById('loading').style.display = 'block';
+    });
+    
+    // Initialize particles
+    createParticles();
+    
+    // Recreate particles on resize
+    window.addEventListener('resize', () => {
+      document.getElementById('particles').innerHTML = '';
+      createParticles();
+    });
+    
+    // Add some interactive hover effects
+    document.querySelectorAll('.floating-shape').forEach(shape => {
+      shape.addEventListener('mouseover', () => {
+        shape.style.transform = 'scale(1.2)';
+        shape.style.background = 'rgba(255, 255, 255, 0.2)';
+      });
+      
+      shape.addEventListener('mouseout', () => {
+        shape.style.transform = 'scale(1)';
+        shape.style.background = 'rgba(255, 255, 255, 0.1)';
+      });
+    });
+  </script>
+  
+  <!-- Font Awesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

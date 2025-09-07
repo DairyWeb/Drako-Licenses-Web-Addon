@@ -1,0 +1,88 @@
+######################################
+#          Old Config File
+######################################
+
+# discord:
+#   clientID: "" # Your license bot's ID
+#   clientSecret: "" # Your license bot's Secrets
+#   callbackURL: "http://localhost:3233/auth/discord/callback"
+#   webport: "3233"
+#   scope:
+#     - "identify" # if you don't know about it, don't change it.
+#     - "email" # if you don't know about it, don't change it.
+# webName: "Insightful Licenses"
+# logoUrl: "https://i.imgur.com/7SqUfp9.png"
+
+# # Session Configuration
+# session:
+#   secret: "0a8doasd0afahnoaihf08a" # random keys
+#   resave: false
+#   saveUninitialized: false
+
+# MongoURI: ""
+
+
+######################################
+#          New Config File
+######################################
+
+# License Dashboard Configuration
+# Make sure to fill in all required fields
+
+# MongoDB Connection
+MongoURI: ""
+
+# Discord OAuth Configuration
+discord:
+  clientID: ""
+  clientSecret: ""
+  callbackURL: "http://localhost:3233/auth/discord/callback"
+  botToken: "" # Required for fetching user roles
+  guildId: "" # Required for role checking
+  scope: ["identify", "guilds.members.read"]
+  webport: 3233
+
+# Session Configuration
+session:
+  secret: "0a8doasd0afahnoaihf08a"
+  resave: false
+  saveUninitialized: false
+
+# Admin Configuration
+webadmin: "" # Discord role ID for admin access
+
+# Branding
+logoUrl: "https://your-logo-url.com/logo.png"
+webName: "License Dashboard"
+
+# Optional: Email Configuration (for notifications)
+email:
+  enabled: false
+  smtp:
+    host: "smtp.gmail.com"
+    port: 587
+    secure: false
+    user: "your-email@gmail.com"
+    pass: "your-app-password"
+  
+# Optional: Webhook Configuration (for Discord notifications)
+webhooks:
+  enabled: false
+  licenseCreated: "https://discord.com/api/webhooks/your-webhook-url"
+  licenseExpired: "https://discord.com/api/webhooks/your-webhook-url"
+
+# Security Settings
+security:
+  rateLimiting:
+    enabled: true
+    maxRequests: 100 # Max requests per minute per IP
+    windowMs: 60000 # 1 minute
+  
+  # API Key for external integrations (optional)
+  apiKey: "your-api-key-for-external-access"
+
+# License Settings
+license:
+  defaultDurationDays: 30 # Default license duration
+  maxRequestsPerLicense: 10000 # Max API calls per license
+  cleanupExpiredAfterDays: 90 # Delete expired licenses after X days

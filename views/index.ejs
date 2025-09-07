@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%= logoUrl %>">
+    <title>License Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+        }
+
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .username {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-id {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            gap: 0.75rem;
+        }
+
+        .dropdown a:hover {
+            background: #f8fafc;
+        }
+
+        .dropdown .logout {
+            color: #ef4444;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Licenses section */
+        .licenses-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        /* License cards */
+        .licenses-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .license-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .license-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .license-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .license-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .license-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .license-status {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-expiring {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .license-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .license-key {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 10px;
+            border: 2px dashed #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .license-key:hover {
+            background: #f1f5f9;
+            border-color: #667eea;
+        }
+
+        .license-key.copied {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+
+        .license-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 120px;
+            right: 2rem;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            border-left: 4px solid #22c55e;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            color: #22c55e;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .logo-section h1 {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .welcome-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .license-details {
+                grid-template-columns: 1fr;
+            }
+
+            .license-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Admin badge */
+        .admin-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <div class="logo-section">
+            <img src="<%= logoUrl %>" alt="Logo">
+            <h1><%= webName %></h1>
+        </div>
+
+        <div class="user-section">
+            <% if (user) { %>
+                <div class="user-info">
+                    <span class="username">
+                        <%= user.username %>
+                        <% if (isAdmin) { %>
+                            <span class="admin-badge">Admin</span>
+                        <% } %>
+                    </span>
+                    <span class="user-id">ID: <%= user.id %></span>
+                </div>
+                <img src="<%= user.avatar ? 'https://cdn.discordapp.com/avatars/' + user.id + '/' + user.avatar + '.png?size=128' : 'https://cdn.discordapp.com/embed/avatars/0.png' %>" 
+                     alt="Avatar" class="user-avatar" onclick="toggleDropdown()">
+                
+                <div id="userDropdown" class="dropdown">
+                    <% if (isAdmin) { %>
+                        <a href="/admin"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+                    <% } %>
+                    <a href="#" onclick="refreshLicenses()"><i class="fas fa-sync-alt"></i> Refresh</a>
+                    <a href="/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            <% } %>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <% if (user) { %>
+            <div class="welcome-section">
+                <h1 class="welcome-title">Welcome back, <%= user.username %>!</h1>
+                <p class="welcome-subtitle">Manage your licenses and view your statistics</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="stat-number"><%= licenses.length %></div>
+                    <div class="stat-label">Total Licenses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-number"><%= licenses.reduce((sum, l) => sum + l.totalRequests, 0) %></div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number">
+                        <%= licenses.filter(l => l.expiresAt && new Date(l.expiresAt) > new Date()).length %>
+                    </div>
+                    <div class="stat-label">Active Licenses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-number">
+                        <%= licenses.filter(l => l.expiresAt && new Date(l.expiresAt) - new Date() < 7 * 24 * 60 * 60 * 1000 && new Date(l.expiresAt) > new Date()).length %>
+                    </div>
+                    <div class="stat-label">Expiring Soon</div>
+                </div>
+            </div>
+
+            <div class="licenses-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-key"></i>
+                        Your Licenses
+                    </h2>
+                </div>
+
+                <div class="licenses-grid">
+                    <% if (licenses.length > 0) { %>
+                        <% licenses.forEach(license => { %>
+                            <%
+                                let status = 'active';
+                                let statusText = 'Active';
+                                
+                                if (license.expiresAt) {
+                                    const expiryDate = new Date(license.expiresAt);
+                                    const now = new Date();
+                                    const daysUntilExpiry = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
+                                    
+                                    if (expiryDate < now) {
+                                        status = 'expired';
+                                        statusText = 'Expired';
+                                    } else if (daysUntilExpiry <= 7) {
+                                        status = 'expiring';
+                                        statusText = `${daysUntilExpiry} days left`;
+                                    }
+                                }
+                            %>
+                            
+                            <div class="license-card">
+                                <div class="license-header">
+                                    <div>
+                                        <h3 class="license-title"><%= license.productName %></h3>
+                                        <span class="license-status status-<%= status %>"><%= statusText %></span>
+                                    </div>
+                                </div>
+
+                                <div class="license-details">
+                                    <div class="detail-item">
+                                        <span class="detail-label">License Key</span>
+                                        <div class="license-key" onclick="copyLicenseKey('<%= license.licenseKey %>', this)">
+                                            <%= license.licenseKey %>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Created</span>
+                                        <span class="detail-value">
+                                            <%= license.createdAt ? new Date(license.createdAt).toLocaleDateString() : 'Unknown' %>
+                                        </span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Last IP</span>
+                                        <span class="detail-value"><%= license.latestIP || 'None' %></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Requests</span>
+                                        <span class="detail-value"><%= license.totalRequests || 0 %></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Expires</span>
+                                        <span class="detail-value">
+                                            <%= license.expiresAt ? new Date(license.expiresAt).toLocaleDateString() : 'Never' %>
+                                        </span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Last Updated</span>
+                                        <span class="detail-value">
+                                            <%= license.updatedAt ? new Date(license.updatedAt).toLocaleDateString() : 'Never' %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="license-actions">
+                                    <form action="/reset-license" method="POST" style="display: inline;">
+                                        <input type="hidden" name="licenseId" value="<%= license._id %>">
+                                        <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure you want to reset this license? This will generate a new key and clear all usage data.')">
+                                            <i class="fas fa-sync-alt"></i> Reset License
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="empty-state">
+                            <i class="fas fa-key"></i>
+                            <h3>No Licenses Found</h3>
+                            <p>You don't have any licenses yet. Contact an administrator to get started.</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="welcome-section">
+                <h1 class="welcome-title">Welcome to License Dashboard</h1>
+                <p class="welcome-subtitle">Please log in to view your licenses</p>
+                <a href="/auth/discord" class="btn btn-primary">
+                    <i class="fab fa-discord"></i> Login with Discord
+                </a>
+            </div>
+        <% } %>
+
+        <footer class="footer">
+            <p>&copy; 2025 Insightful Development. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>License key copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Particle system
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            const particleCount = Math.floor(window.innerWidth / 20);
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 6 + 2;
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particles.appendChild(particle);
+            }
+        }
+
+        // User dropdown
+        function toggleDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const userSection = document.querySelector('.user-section');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (!userSection.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Copy license key
+        function copyLicenseKey(key, element) {
+            navigator.clipboard.writeText(key).then(() => {
+                element.classList.add('copied');
+                showNotification();
+                
+                setTimeout(() => {
+                    element.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Show notification
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Refresh licenses
+        function refreshLicenses() {
+            window.location.reload();
+        }
+
+        // Initialize particles
+        createParticles();
+        
+        // Recreate particles on resize
+        window.addEventListener('resize', () => {
+            document.getElementById('particles').innerHTML = '';
+            createParticles();
+        });
+    </script>
+</body>
+</html>
